@@ -390,7 +390,7 @@ Among single mutants retained by the activity screen, **K30H** had the highest *
 
 Two tests of our design assumptions were particularly revealing. First, **T31A** produced almost no functional shift: its +1 Ratio was **1.32**, versus **1.37** for the parent, with similar editing at c.388 (**0.501 versus 0.514**) and c.871 (**0.379 versus 0.375**). Thus, the predicted T31–adenine contact was not a reliable indicator of GCG/GCA preference. Second, the PSSM-derived rule classified only **53/102** mutant outcomes correctly. It discouraged **K30H**, whose substituted residue occurred at a frequency of only **0.0004** among the analyzed homologs, despite its favorable experimental performance.
 
-The screen also exposed routes beyond a single direct +1 reader. **Q58M** improved the ratio without a modeled direct contact, while **G27D/G27T** reduced editing at **c.295 (ACA)**, suggesting a separable contribution from the upstream (−1) sequence context. Notably, **38 substitutions rejected by the PSSM rule still retained useful target activity**, emphasizing the difference between evolutionary frequency and engineered editing performance.
+The screen identified additional routes to selectivity. Q58M improved the +1 ratio without a predicted direct contact with the +1 base. G27T reduced editing at c.295 (ACA), suggesting that the upstream (−1) sequence context may contribute independently to selectivity. Many substitutions disfavored by the PSSM retained useful target activity, illustrating the limits of evolutionary frequency as a predictor of editing performance.
 
 ![Single-mutant screen of GCG/GCA preference against target-editing retention](/assets/images/submission-20261017/engineering/cetus/Figure_02.png){.engineering-figure style="--engineering-figure-width:660px;--engineering-detail-width:960px"}
 
@@ -398,13 +398,13 @@ The screen also exposed routes beyond a single direct +1 reader. **Q58M** improv
 
 #### Learn {#cetus-cycle-01-learn}
 
-**Structure and evolutionary sequence preferences generated useful hypotheses, but did not rank functional outcomes reliably.** This contrast was especially clear between T31, whose predicted +1 A contact barely affected editing after mutation, and **K30**, which showed predicted side-chain contacts to both +1 bases but more frequent contact with G (**0.81 versus 0.64**) and yielded the useful K30H phenotype. The limited +1 improvements of single substitutions contrasted with strong ACA suppression at G27: these appeared to be **different, potentially complementary recognition effects**. We therefore moved from isolated substitutions to combinations spanning distinct substrate-recognition regions.
+Structure and evolutionary sequence preferences generated useful hypotheses, but did not reliably rank functional outcomes. T31 was predicted to contact +1 A, yet mutating it barely affected editing. K30 showed predicted side-chain contacts to both +1 bases, with more frequent contact with G (0.81 versus 0.64), and yielded the useful K30H phenotype. The reduction in c.295 editing observed with G27T suggested that upstream recognition could complement changes in +1 preference. We therefore moved from isolated substitutions to combinations spanning distinct substrate-recognition regions.
 
 ### **Cycle 2**: Combining recognition layers {#cetus-cycle-02 .engineering-cycle-title}
 
 #### Design {#cetus-cycle-02-design}
 
-We sought to combine the complementary properties uncovered in Cycle 1: **K30H** improved GCG/GCA preference, **G27D/G27T** suppressed ACA-context editing, and **Q58M** offered a modest preference benefit with comparatively limited activity loss. We also included **M132D/E** to test whether a residue in the distant loop7 exit—approximately **15–20 Å** from the +1 base, without predicted direct base contact—could affect a combination's performance.
+We sought to combine the complementary properties identified in Cycle 1. K30H improved GCG/GCA preference, G27T reduced ACA-context editing, and Q58M gave a modest preference benefit with relatively little activity loss. We also included M132D and M132E to test whether substitutions at the loop 7 exit could affect the performance of a combination. This position lies approximately 15–20 Å from the +1 base and has no predicted direct contact with it.
 
 Rather than assemble every possible pair and triple, we used **two candidate-design routes**. One ranked combinations using **coevolution, structural coupling, and prior single-mutant data**; its candidate ordering was defined *before* the combination results were available. The other **enumerated biochemically plausible double and triple substitutions**, broadening coverage beyond structurally favored pairs. Both routes prioritized combinations with experimentally supported gains, favored substitutions spanning different regions, and distinguished optimization candidates from high-ratio/low-activity mechanistic controls such as **W130G**. The two strategies served different purposes: the first tested whether **predicted coupling could identify promising partners**, while the second reduced the risk of missing productive combinations that did not seem obvious from the modeled interface. This made the combination screen a test of **design strategies as well as mutant performance**.
 
@@ -456,7 +456,7 @@ We revised our evaluation to consider **three distinct layers**: RNA-site recrui
 
 #### Design {#cetus-cycle-04-design}
 
-Our early structure-guided designs relied on predicted contact probabilities (**CP**) between Pro.hA1 and RNA. To test whether these patterns tracked function, we selected experimentally characterized inactive variants (**T31D, N57W, and G27D–W130G**), a functional same-position comparator (**T31A**), and catalytic-related controls (**N57A and E72A**). **E72A** was especially informative: loss of an essential catalytic side chain need not entail major structural rearrangement.
+Our early structure-guided designs relied on predicted contact probabilities (CP) between Pro.hA1 and RNA. To test whether these patterns tracked function, we selected two experimentally characterized inactive variants (T31D and N57W), a functional comparator at the same position as T31D (T31A), and two catalysis-related controls (N57A and E72A). E72A was particularly informative because loss of an essential catalytic side chain can leave the overall structure largely intact.
 
 We added two controls to isolate the modeling context: **hold the protein sequence constant and change RNA from GCGCG to GCACG**, and compare the same protein variants **with and without RNA**. These tests asked whether a high structural-deviation score actually reflected protein mutation, substrate identity, or both.
 
@@ -528,15 +528,15 @@ The final cycle asked whether the promising **G27T–K30H–Q58M** combination r
 
 #### Build {#cetus-cycle-06-build}
 
-The batch comprised **29 groups and 64 sequenced samples**: **ten** G27 substitutions, **eleven** other single mutants, **four** combinations, and **four** PUF references. All samples met the depth criterion **DP ≥ 500**.
+The analysis included 27 groups and 58 sequenced samples, comprising nine G27 substitutions, eleven other single mutants, three combinations, and four PUF references. All included samples met the sequencing-depth criterion of DP ≥ 500.
 
 #### Test {#cetus-cycle-06-test}
 
-Among **25 mutant constructs**, **G27T–K30H–Q58M** attained **ROF = 1.218** and **Activity Retention = 0.980**, ranking **third by ROF** and appearing on the **Pareto front** (Figure 10). The two higher-ROF candidates, **G27I** and **G27D–K30H**, retained less target activity (**0.745** and **0.783**, respectively). A same-batch comparison showed that adding **G27T** to **K30H–Q58M** increased ROF from **1.146 to 1.218** with only a small change in retention (**1.005 → 0.980**).
+Among the 23 retained mutant constructs, G27T–K30H–Q58M reached an ROF of 1.218 and an Activity Retention of 0.980. It ranked second by ROF and remained on the Pareto front (Figure 10). G27I had a higher ROF and lower Activity Retention (0.745). In the same batch, adding G27T to K30H–Q58M increased ROF from 1.146 to 1.218, with a small decrease in Activity Retention from 1.005 to 0.980.
 
-The G27 scan provided a different benefit. **Seven of ten substitutions** brought **c.295 (ACA)** editing below the 5% detection threshold. **G27D** was particularly useful: c.295 editing was undetectable while **Activity Retention = 0.990**. Yet most G27 substitutions had little +1 effect (**seven of ten ROF ≤ 1.06**), reinforcing the distinction between −1- and +1-context optimization.
+Six of the nine retained G27 substitutions reduced c.295 (ACA) editing below the 5% detection threshold. ROF was 1.06 or lower for six of the nine substitutions. These results support treating ACA suppression and +1 G/A discrimination as distinct outcomes.
 
-The new batch also revealed **context sensitivity in a previously strong single mutation**: **K30H**, the leading activity-retaining single mutant in Cycle 1, now showed **ROF = 1.050**, ranking **14th of 25**. This does not invalidate its earlier result or its role in the triple mutant; it shows that a single-mutant ranking is not universal across experimental backgrounds. **M132E** retained **1.018** of parental target activity with **ROF = 1.062**, whereas **M132D** retained **0.915**. M132E therefore offered a high-activity single-mutant candidate with only a modest GCG/GCA preference shift. Its **c.295 editing fraction was 0.1259**, so it did not reproduce the below-detection ACA result of G27D. All four PUF references had +1 Ratios close to **1.0**.
+K30H, the leading activity-retaining single mutant from Cycle 1, showed an ROF of 1.050 and ranked 12th among the 23 retained mutant constructs. This illustrates how rankings can vary across experimental backgrounds. M132E retained 1.018 of parental target activity and had an ROF of 1.062, while M132D retained 0.915 of parental target activity. M132E preserved target activity and produced a modest shift in GCG/GCA preference. Its c.295 editing fraction was 0.1259. All four PUF references had +1 ratios close to 1.0.
 
 ![Independent-batch performance of APOBEC candidates and position-27 substitutions](/assets/images/submission-20261017/engineering/cetus/Figure_10.png){.engineering-figure style="--engineering-figure-width:600px;--engineering-detail-width:960px"}
 
@@ -544,7 +544,7 @@ The new batch also revealed **context sensitivity in a previously strong single 
 
 #### Learn {#cetus-cycle-06-learn}
 
-The triple mutant retained a strong **within-batch activity–preference balance**. **M132E** provided a complementary candidate with **near-parental target activity** and a simpler single-substitution background. Together with the matched residue-132 comparison in Cycle 5, these results justified carrying both directions into POD–CETUS integration. The G27 scan remained evidence that **ACA suppression and +1 G/A discrimination are distinct objectives**; its G27D result was not assigned to M132E. Integration still required matched functional measurements, because neither single-module activity nor a favorable combination result established compatibility with an engineered POD.
+The triple mutant offered a favorable within-batch balance of activity and preference. M132E provided a simpler single-substitution candidate with near-parental target activity. Together with the matched residue-132 comparison in Cycle 5, these results supported advancing both candidates to POD–CETUS integration. The position-27 screen indicated that ACA suppression and +1 G/A discrimination are distinct objectives. We then used matched functional measurements to evaluate compatibility with the engineered POD.
 
 ---
 
